@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Results - Python Quiz App{% endblock %}
+
+{% block content %}
+<div class="results-container">
+    <div class="results-header">
+        <div class="results-icon">
+            {% if percentage >= 80 %}
+                <i class="fas fa-trophy trophy-gold"></i>
+            {% elif percentage >= 60 %}
+                <i class="fas fa-medal trophy-silver"></i>
+            {% else %}
+                <i class="fas fa-certificate trophy-bronze"></i>
+            {% endif %}
+        </div>
+        <h2>Quiz Complete!</h2>
+        <div class="score-summary">
+            <div class="score-circle">
+                <span class="score-number">{{ score }}</span>
+                <span class="score-total">/ {{ total }}</span>
+            </div>
+            <div class="percentage">{{ "%.1f"|format(percentage) }}%</div>
+        </div>
+    </div>
+
+    <div class="performance-message">
+        {% if percentage >= 80 %}
+            <h3 class="excellent">Excellent Work! 🎉</h3>
+            <p>Outstanding performance! You've mastered the material.</p>
+        {% elif percentage >= 60 %}
+            <h3 class="good">Good Job! 👍</h3>
+            <p>Nice work! You have a solid understanding of the topics.</p>
+        {% else %}
+            <h3 class="needs-improvement">Keep Learning! 📚</h3>
+            <p>Don't worry! Review the explanations and try again.</p>
+        {% endif %}
+    </div>
+
+    <div class="results-actions">
+        <a href="{{ url_for('show_answers') }}" class="btn btn-secondary">
+            <i class="fas fa-eye"></i>
+            View Detailed Answers
+        </a>
+        <a href="{{ url_for('restart') }}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+            Take Quiz Again
+        </a>
+        <a href="{{ url_for('home') }}" class="btn btn-outline">
+            <i class="fas fa-home"></i>
+            Back to Home
+        </a>
+    </div>
+
+    <div class="quick-results">
+        <h3>Quick Summary</h3>
+        <div class="results-grid">
+            {% for result in results %}
+            <div class="result-item {{ 'correct' if result.is_correct else 'incorrect' }}">
+                <div class="result-icon">
+                    {% if result.is_correct %}
+                        <i class="fas fa-check"></i>
+                    {% else %}
+                        <i class="fas fa-times"></i>
+                    {% endif %}
+                </div>
+                <div class="result-content">
+                    <p class="result-question">{{ result.question }}</p>
+                    <p class="result-answer">
+                        <strong>Your answer:</strong> {{ result.user_answer }}
+                        {% if not result.is_correct %}
+                            <br><strong>Correct answer:</strong> {{ result.correct_answer }}
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

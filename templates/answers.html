@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Detailed Answers - Python Quiz App{% endblock %}
+
+{% block content %}
+<div class="answers-container">
+    <div class="answers-header">
+        <h2><i class="fas fa-list-alt"></i> Detailed Answer Review</h2>
+        <p>Review all questions with explanations to improve your understanding.</p>
+    </div>
+
+    <div class="answers-list">
+        {% for result in results %}
+        <div class="answer-card {{ 'correct' if result.is_correct else 'incorrect' }}">
+            <div class="answer-header">
+                <div class="answer-status">
+                    {% if result.is_correct %}
+                        <i class="fas fa-check-circle"></i>
+                        <span>Correct</span>
+                    {% else %}
+                        <i class="fas fa-times-circle"></i>
+                        <span>Incorrect</span>
+                    {% endif %}
+                </div>
+                <div class="question-number">Question {{ loop.index }}</div>
+            </div>
+            
+            <div class="question-content">
+                <h3>{{ result.question }}</h3>
+                
+                <div class="options-review">
+                    {% for option in result.options %}
+                    {% set i = loop.index0 %}
+                    <div class="option-review {{ 'correct-option' if i == result.correct_answer else '' }} {{ 'user-selected' if i == result.user_answer else '' }}">
+                        <span class="option-letter">{{ ['A', 'B', 'C', 'D'][i] }}</span>
+                        <span class="option-text">{{ option }}</span>
+                        {% if i == result.correct_answer %}
+                            <i class="fas fa-check correct-mark"></i>
+                        {% endif %}
+                        {% if i == result.user_answer and not result.is_correct %}
+                            <i class="fas fa-times incorrect-mark"></i>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="answer-explanation">
+                    <h4><i class="fas fa-lightbulb"></i> Explanation</h4>
+                    <p>{{ result.explanation }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="answers-actions">
+        <a href="{{ url_for('restart') }}" class="btn btn-primary">
+            <i class="fas fa-redo"></i>
+            Take Quiz Again
+        </a>
+        <a href="{{ url_for('home') }}" class="btn btn-outline">
+            <i class="fas fa-home"></i>
+            Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}

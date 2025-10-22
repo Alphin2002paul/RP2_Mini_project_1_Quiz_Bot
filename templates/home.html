@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Python Quiz App{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="welcome-card">
+        <div class="welcome-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h2>Welcome to the Python Quiz Challenge!</h2>
+        <p class="welcome-text">
+            Test your knowledge with our interactive quiz featuring multiple-choice questions 
+            about Python, programming concepts, and general knowledge. Challenge yourself 
+            and see how well you score!
+        </p>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <i class="fas fa-question-circle"></i>
+                <span>5 Questions</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>~5 Minutes</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-trophy"></i>
+                <span>Instant Results</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('start_quiz') }}" class="btn btn-primary">
+                <i class="fas fa-play"></i>
+                Start Quiz
+            </a>
+        </div>
+    </div>
+
+    <div class="features">
+        <h3>Quiz Features</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-shuffle"></i>
+                <h4>Simple</h4>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Instant Results</h4>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Increase IQ</h4>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-redo"></i>
+                <h4>Unlimited Try</h4>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
